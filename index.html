@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jubilee Biscuit Manor · authority blog</title>
+  <!-- Google Fonts: minimal, premium, handcrafted vibe -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <style>
+    /* ----- reset & base ----- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      background: #faf7f2;
+      color: #1e1c18;
+      font-family: 'Inter', sans-serif;
+      font-weight: 400;
+      line-height: 1.6;
+      padding: 0 1.5rem;
+    }
+    img { max-width: 100%; display: block; }
+    a { text-decoration: none; color: inherit; }
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    /* ----- brand identity: Jubilee Biscuit Manor ----- */
+    :root {
+      --biscuit-gold: #c9a87c;
+      --biscuit-cream: #f0e7da;
+      --biscuit-dark: #2b2823;
+      --biscuit-warm: #d9c5b0;
+      --biscuit-accent: #b48b5a;
+      --biscuit-paper: #fcf9f5;
+    }
+
+    /* ----- typography (premium, serif + sans) ----- */
+    h1, h2, h3, h4, .serif {
+      font-family: 'Instrument Serif', serif;
+      font-weight: 400;
+      letter-spacing: -0.02em;
+    }
+    h1 { font-size: 3.8rem; line-height: 1.1; }
+    h2 { font-size: 2.8rem; line-height: 1.2; }
+    h3 { font-size: 1.8rem; line-height: 1.3; }
+    .inter { font-family: 'Inter', sans-serif; }
+
+    /* ----- logo concept (text-based, handcrafted) ----- */
+    .logo {
+      font-family: 'Instrument Serif', serif;
+      font-size: 2.2rem;
+      letter-spacing: -0.03em;
+      color: var(--biscuit-dark);
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+    .logo span {
+      background: var(--biscuit-gold);
+      color: white;
+      padding: 0.1rem 0.5rem 0.2rem;
+      border-radius: 40px 8px 40px 8px;
+      font-size: 1.6rem;
+      transform: rotate(-1deg);
+      display: inline-block;
+    }
+    .logo i {
+      font-style: normal;
+      background: var(--biscuit-cream);
+      padding: 0.1rem 0.6rem;
+      border-radius: 30px 4px 30px 4px;
+    }
+
+    /* ----- unique navigation (asymmetric, floating) ----- */
+    .nav-wrap {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 2rem 0 1.5rem;
+      border-bottom: 2px dashed var(--biscuit-warm);
+      margin-bottom: 3rem;
+      flex-wrap: wrap;
+    }
+    .nav-links {
+      display: flex;
+      gap: 2.8rem;
+      font-weight: 500;
+      font-size: 1rem;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      background: var(--biscuit-paper);
+      padding: 0.5rem 2rem;
+      border-radius: 60px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.02);
+    }
+    .nav-links a {
+      position: relative;
+      color: var(--biscuit-dark);
+      transition: 0.2s;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0%;
+      height: 2px;
+      background: var(--biscuit-gold);
+      transition: 0.3s;
+    }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-extra {
+      display: flex;
+      gap: 1.5rem;
+      align-items: center;
+      font-size: 0.9rem;
+    }
+
+    /* ----- homepage architecture: "Editorial Library" (not hero/featured/latest) ----- */
+    /* section 1: "manor introduction" — storytelling block */
+    .manor-intro {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 3rem;
+      background: var(--biscuit-paper);
+      padding: 3.5rem 3rem;
+      border-radius: 80px 20px 80px 20px;
+      margin-bottom: 5rem;
+      box-shadow: 0 20px 40px -20px rgba(0,0,0,0.08);
+    }
+    .manor-intro h1 {
+      font-size: 4.2rem;
+      line-height: 1.05;
+    }
+    .manor-intro .gold {
+      color: var(--biscuit-accent);
+      font-style: italic;
+    }
+    .manor-intro p {
+      font-size: 1.2rem;
+      color: #3d3a34;
+      max-width: 90%;
+      padding-top: 0.8rem;
+    }
+    .manor-stat {
+      background: var(--biscuit-cream);
+      padding: 1.8rem 2rem;
+      border-radius: 40px 8px 40px 8px;
+      align-self: center;
+      text-align: center;
+    }
+    .manor-stat .num {
+      font-size: 3.2rem;
+      font-family: 'Instrument Serif', serif;
+      color: var(--biscuit-dark);
+    }
+
+    /* section 2: "biscuit archive" — card grid with different styles */
+    .archive-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      margin-bottom: 5rem;
+    }
+    .archive-card {
+      background: white;
+      padding: 2rem 1.8rem;
+      border-radius: 30px 8px 30px 8px;
+      transition: all 0.25s;
+      box-shadow: 0 10px 25px -12px rgba(0,0,0,0.05);
+      border: 1px solid rgba(201, 168, 124, 0.15);
+    }
+    .archive-card:nth-child(2) {
+      background: var(--biscuit-cream);
+      border-radius: 12px 40px 12px 40px;
+      transform: translateY(-0.5rem);
+    }
+    .archive-card:nth-child(3) {
+      background: #f5efe8;
+      border-radius: 60px 8px 60px 8px;
+      border: none;
+    }
+    .archive-card .cat {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--biscuit-accent);
+      border-bottom: 2px solid var(--biscuit-gold);
+      display: inline-block;
+      padding-bottom: 0.2rem;
+      margin-bottom: 0.8rem;
+    }
+    .archive-card h3 {
+      font-size: 1.6rem;
+      margin-bottom: 0.6rem;
+    }
+    .archive-card p {
+      color: #4a453e;
+      font-size: 0.95rem;
+    }
+    .archive-card .meta {
+      margin-top: 1.2rem;
+      font-size: 0.8rem;
+      color: #8a8278;
+      display: flex;
+      justify-content: space-between;
+      border-top: 1px dashed #ddd6cc;
+      padding-top: 1rem;
+    }
+
+    /* section 3: "the long-form library" — editorial content (90% content) */
+    .longform-library {
+      background: #fcf9f3;
+      padding: 3.5rem 3rem;
+      border-radius: 100px 20px 100px 20px;
+      margin-bottom: 4rem;
+      box-shadow: inset 0 0 0 1px rgba(201,168,124,0.2);
+    }
+    .longform-library h2 {
+      font-size: 2.8rem;
+      margin-bottom: 2.5rem;
+      letter-spacing: -0.02em;
+    }
+    .longform-article {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 2.5rem;
+      margin-bottom: 3rem;
+      padding-bottom: 3rem;
+      border-bottom: 2px dotted var(--biscuit-warm);
+    }
+    .longform-article:last-child { border-bottom: 0; margin-bottom: 0; padding-bottom: 0; }
+    .longform-article .content {
+      background: white;
+      padding: 2rem 2.2rem;
+      border-radius: 40px 8px 40px 8px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.02);
+    }
+    .longform-article .content h3 {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+    }
+    .longform-article .content .sub {
+      color: #7a7166;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 1rem;
+      display: block;
+    }
+    .longform-article .content p {
+      margin-bottom: 1.2rem;
+      font-size: 1rem;
+    }
+    .longform-article .content ul {
+      margin-left: 1.5rem;
+      margin-bottom: 1.2rem;
+      list-style: square;
+      color: #3d3a34;
+    }
+    .longform-article .content table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      margin: 1.5rem 0;
+      background: #f7f2eb;
+      border-radius: 24px 8px 24px 8px;
+      overflow: hidden;
+    }
+    .longform-article .content table td, .longform-article .content table th {
+      padding: 0.8rem 1rem;
+      border-bottom: 1px solid #e1d7cc;
+      text-align: left;
+    }
+    .longform-article .content table th {
+      background: var(--biscuit-gold);
+      color: white;
+      font-weight: 500;
+    }
+    .longform-article .infographic {
+      background: var(--biscuit-cream);
+      border-radius: 60px 8px 60px 8px;
+      padding: 1.8rem 1.5rem;
+      text-align: center;
+      align-self: start;
+      border: 1px solid #e6d9ca;
+      box-shadow: 0 12px 20px -16px rgba(0,0,0,0.1);
+    }
+    .longform-article .infographic .icon {
+      font-size: 3rem;
+      margin-bottom: 0.5rem;
+    }
+
+    /* section 4: "expert notebook" — handcrafted cards */
+    .notebook {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.5rem;
+      margin-bottom: 4rem;
+    }
+    .notebook-card {
+      background: white;
+      padding: 2.2rem 2rem;
+      border-radius: 20px 60px 20px 60px;
+      border-left: 6px solid var(--biscuit-gold);
+      box-shadow: 0 10px 20px -12px rgba(0,0,0,0.06);
+    }
+    .notebook-card:nth-child(2) {
+      border-left-color: var(--biscuit-accent);
+      border-radius: 60px 20px 60px 20px;
+      background: var(--biscuit-paper);
+    }
+    .notebook-card h3 { font-size: 1.8rem; margin-bottom: 0.5rem; }
+    .notebook-card .faq {
+      margin-top: 1rem;
+      border-top: 1px solid #e5ddd2;
+      padding-top: 1rem;
+      font-size: 0.95rem;
+    }
+
+    /* section 5: "biscuit sitemap / resources" — footer-like but unique */
+    .manor-footer {
+      margin-top: 4rem;
+      padding: 3rem 0 2rem;
+      border-top: 4px solid var(--biscuit-warm);
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 2rem;
+      background: transparent;
+    }
+    .manor-footer .brand { font-size: 1.8rem; font-family: 'Instrument Serif', serif; }
+    .manor-footer .links a {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-size: 0.9rem;
+      color: #4d4841;
+      border-bottom: 1px dotted transparent;
+      transition: 0.2s;
+    }
+    .manor-footer .links a:hover { border-bottom-color: var(--biscuit-gold); }
+    .copyright {
+      grid-column: 1 / -1;
+      text-align: center;
+      font-size: 0.8rem;
+      color: #9a9186;
+      margin-top: 1.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid #e0d6ca;
+    }
+
+    /* responsive touches */
+    @media (max-width: 900px) {
+      .manor-intro { grid-template-columns: 1fr; }
+      .archive-grid { grid-template-columns: 1fr 1fr; }
+      .longform-article { grid-template-columns: 1fr; }
+      .notebook { grid-template-columns: 1fr; }
+      .manor-footer { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 600px) {
+      .archive-grid { grid-template-columns: 1fr; }
+      .nav-links { gap: 1.2rem; flex-wrap: wrap; justify-content: center; }
+      .manor-intro h1 { font-size: 2.8rem; }
+    }
+
+    /* special: unique card variations */
+    .shadow-soft { box-shadow: 0 20px 30px -20px rgba(0,0,0,0.08); }
+    .radius-left { border-radius: 60px 8px 60px 8px; }
+    .radius-right { border-radius: 8px 60px 8px 60px; }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- navigation: unique asymmetric -->
+  <header class="nav-wrap">
+    <div class="logo">
+      <span>J</span>ubilee <i>Biscuit</i> <span>M</span>anor
+    </div>
+    <div class="nav-links">
+     <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="terms.html">Terms Of Privacy</a></li>
+                    <li><a href="privacy.html">Privacy Policy</a></li>
+					<li><a href="cookies.html">Cookies Policy</a></li>
+					 <li><a href="categories.html">CATEGORIES</a></li>
+					<li><a href="disclamier.html">DISCLAMIER</a></li>
+    </div>
+  </header>
+
+  <!-- section 1: manor introduction (storytelling) -->
+  <section class="manor-intro">
+    <div>
+      <h1>Recipes & <span class="gold">Authority</span> <br>from the Biscuit Manor</h1>
+      <p>Long-form wisdom, handcrafted content, and deep dives into culinary culture. 90% content, 10% imagery — because substance lives in the text.</p>
+    </div>
+    <div class="manor-stat">
+      <div class="num">12+</div>
+      <div style="font-weight: 500; letter-spacing: 0.03em;">years of editorial excellence</div>
+      <div style="font-size: 0.8rem; color: #6b6359; margin-top: 0.3rem;">est. 2014</div>
+    </div>
+  </section>
+
+  <!-- section 2: archive grid (different cards) -->
+  <div class="archive-grid">
+    <article class="archive-card">
+      <div class="cat">technique</div>
+      <h3>The Science of Sourdough</h3>
+      <p>Explore hydration, fermentation, and the perfect crumb. A step-by-step guide with tables and expert tips.</p>
+      <div class="meta"><span>15 min read</span><span>📘 4.8</span></div>
+    </article>
+    <article class="archive-card">
+      <div class="cat">heritage</div>
+      <h3>Victorian Biscuit Traditions</h3>
+      <p>How 19th‑century kitchens shaped modern baking. Includes a comparison table of historic vs. modern methods.</p>
+      <div class="meta"><span>22 min read</span><span>📖 5.0</span></div>
+    </article>
+    <article class="archive-card">
+      <div class="cat">ingredients</div>
+      <h3>Butter: Grain vs. European</h3>
+      <p>Flavor, fat content, and performance in laminated dough. Expert advice for the discerning baker.</p>
+      <div class="meta"><span>18 min read</span><span>🧈 4.9</span></div>
+    </article>
+  </div>
+
+  <!-- section 3: long-form library (editorial hub) -->
+  <section class="longform-library">
+    <h2>⚜️ The Biscuit Library</h2>
+    <!-- article 1 -->
+    <div class="longform-article">
+      <div class="content">
+        <span class="sub">featured · 2,400 words</span>
+        <h3>Mastering the Art of Lamination</h3>
+        <p>Butter blocks, folds, and resting times. We break down the science behind  perfect croissants and puff pastry. </p>
+        <ul>
+          <li><strong>Mistake #1:</strong> Overworking the dough — leads to tough layers.</li>
+          <li><strong>Pro tip:</strong> Use European-style butter for better plasticity.</li>
+        </ul>
+        <table>
+          <tr><th>Butter type</th><th>Fat %</th><th>Best for</th></tr>
+          <tr><td>European</td><td>82%</td><td>Croissants, puff</td></tr>
+          <tr><td>American</td><td>80%</td><td>Cookies, cakes</td></tr>
+        </table>
+        <p><strong>Expert advice:</strong> Chill between each fold. Patience yields the flakiest results.</p>
+      </div>
+      <div class="infographic">
+        <div class="icon">📊</div>
+        <h3 style="font-size: 1.4rem;">lamination infographic</h3>
+        <p style="font-size: 0.9rem; margin-top: 0.5rem;">3 folds · 27 layers · 2 rests</p>
+        <div style="background: white; padding: 0.8rem; border-radius: 30px; margin-top: 1rem; font-size: 0.8rem;">⬆️ visual guide (minimal)</div>
+      </div>
+    </div>
+    <!-- article 2 -->
+    <div class="longform-article">
+      <div class="content">
+        <span class="sub">deep dive · 1,900 words</span>
+        <h3>Flour Power: Protein & Performance</h3>
+        <p>Understand how protein content affects structure. From all-purpose to high-gluten, we test and compare.</p>
+        <ul>
+          <li><strong>Mistake:</strong> Using bread flour for delicate cakes — results in tough crumb.</li>
+          <li><strong>Tip:</strong> Always sift for aeration.</li>
+        </ul>
+        <p>Our test kitchen ran 12 trials. The winner: a blend of 70% AP + 30% pastry flour.</p>
+        <p><strong>FAQ:</strong> Can I substitute gluten-free? Yes, but adjust hydration.</p>
+      </div>
+      <div class="infographic" style="background: #e8dfd3;">
+        <div class="icon">🌾</div>
+        <h3 style="font-size: 1.4rem;">protein chart</h3>
+        <p style="font-size: 0.9rem;">cake: 7-9% · AP: 10-12% · bread: 13-15%</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- section 4: notebook (expert advice + FAQs) -->
+  <div class="notebook">
+    <div class="notebook-card">
+      <h3>📓 Baker’s Journal</h3>
+      <p>“The best scones start with frozen butter, grated. Always.” — Chef Margot.</p>
+      <div class="faq"><strong>Q:</strong> Why does my dough shrink? <br> <strong>A:</strong> Insufficient rest. Chill 30 min.</div>
+      <div class="faq"><strong>Q:</strong> Can I use honey instead of sugar? <br> <strong>A:</strong> Yes, reduce liquid by 20%.</div>
+    </div>
+    <div class="notebook-card">
+      <h3>📌 Mistakes to avoid</h3>
+      <ul style="list-style: square; margin-left: 1.2rem; color: #4a453e;">
+        <li>Overmixing muffin batter → tunnels.</li>
+        <li>Not preheating oven → uneven rise.</li>
+        <li>Using cold eggs in creamed butter → curdling.</li>
+      </ul>
+      <div style="margin-top: 1.2rem; background: #e7ddd0; padding: 0.8rem 1.2rem; border-radius: 60px 8px 60px 8px;">
+        <span style="font-weight: 600;">Pro tip:</span> weigh ingredients for consistency.
+      </div>
+    </div>
+  </div>
+
+  <!-- section 5: footer / sitemap + resources -->
+  <footer class="manor-footer">
+    <div>
+      <div class="brand">Jubilee Biscuit Manor</div>
+      <p style="margin: 0.5rem 0 1rem; font-size: 0.9rem; color: #5d564d;">Authority blog since 2014. Handcrafted content, minimal imagery, maximum value.</p>
+      <div style="display: flex; gap: 1rem; font-size: 0.8rem;">
+        <a href="#">privacy</a> · <a href="#">terms</a> · <a href="#">cookies</a> · <a href="#">disclaimer</a>
+      </div>
+    </div>
+    <div class="links">
+      <strong>pages</strong>
+      <a href="#">home</a><a href="#">blog</a><a href="#">categories</a><a href="#">about</a>
+    </div>
+    <div class="links">
+      <strong>policies</strong>
+      <a href="#">editorial</a><a href="#">authors</a><a href="#">archive</a><a href="#">resources</a>
+    </div>
+    <div class="links">
+      <strong>support</strong>
+      <a href="#">faq</a><a href="#">sitemap</a><a href="#">contact</a><a href="#">subscribe</a>
+    </div>
+    <div class="copyright">
+      © 2026 Jubilee Biscuit Manor — all rights reserved. crafted with substance, not templates.
+    </div>
+  </footer>
+
+</div>
+<!-- container end -->
+</body>
+</html>

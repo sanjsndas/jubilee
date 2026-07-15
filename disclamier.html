@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Disclaimer · Jubilee Biscuit Manor</title>
+  <!-- Google Fonts: premium, handcrafted vibe -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <style>
+    /* ----- reset & base (matches original) ----- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      background: #faf7f2;
+      color: #1e1c18;
+      font-family: 'Inter', sans-serif;
+      font-weight: 400;
+      line-height: 1.6;
+      padding: 0 1.5rem;
+    }
+    img { max-width: 100%; display: block; }
+    a { text-decoration: none; color: inherit; }
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    /* ----- brand identity (unchanged) ----- */
+    :root {
+      --biscuit-gold: #c9a87c;
+      --biscuit-cream: #f0e7da;
+      --biscuit-dark: #2b2823;
+      --biscuit-warm: #d9c5b0;
+      --biscuit-accent: #b48b5a;
+      --biscuit-paper: #fcf9f5;
+    }
+
+    /* ----- typography (serif + sans) ----- */
+    h1, h2, h3, h4, .serif {
+      font-family: 'Instrument Serif', serif;
+      font-weight: 400;
+      letter-spacing: -0.02em;
+    }
+    h1 { font-size: 3.8rem; line-height: 1.1; }
+    h2 { font-size: 2.8rem; line-height: 1.2; }
+    h3 { font-size: 1.8rem; line-height: 1.3; }
+    .inter { font-family: 'Inter', sans-serif; }
+
+    /* ----- logo (text-based) ----- */
+    .logo {
+      font-family: 'Instrument Serif', serif;
+      font-size: 2.2rem;
+      letter-spacing: -0.03em;
+      color: var(--biscuit-dark);
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+    .logo span {
+      background: var(--biscuit-gold);
+      color: white;
+      padding: 0.1rem 0.5rem 0.2rem;
+      border-radius: 40px 8px 40px 8px;
+      font-size: 1.6rem;
+      transform: rotate(-1deg);
+      display: inline-block;
+    }
+    .logo i {
+      font-style: normal;
+      background: var(--biscuit-cream);
+      padding: 0.1rem 0.6rem;
+      border-radius: 30px 4px 30px 4px;
+    }
+
+    /* ----- navigation (asymmetric) ----- */
+    .nav-wrap {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 2rem 0 1.5rem;
+      border-bottom: 2px dashed var(--biscuit-warm);
+      margin-bottom: 3rem;
+      flex-wrap: wrap;
+    }
+    .nav-links {
+      display: flex;
+      gap: 2.8rem;
+      font-weight: 500;
+      font-size: 1rem;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      background: var(--biscuit-paper);
+      padding: 0.5rem 2rem;
+      border-radius: 60px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.02);
+      list-style: none;
+    }
+    .nav-links a {
+      position: relative;
+      color: var(--biscuit-dark);
+      transition: 0.2s;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0%;
+      height: 2px;
+      background: var(--biscuit-gold);
+      transition: 0.3s;
+    }
+    .nav-links a:hover::after { width: 100%; }
+
+    /* ----- disclaimer hero (editorial, story-led) ----- */
+    .disclaimer-hero {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 3rem;
+      background: var(--biscuit-paper);
+      padding: 3.5rem 3rem;
+      border-radius: 80px 20px 80px 20px;
+      margin-bottom: 4rem;
+      box-shadow: 0 20px 40px -20px rgba(0,0,0,0.08);
+    }
+    .disclaimer-hero h1 {
+      font-size: 4rem;
+      line-height: 1.05;
+    }
+    .disclaimer-hero .gold {
+      color: var(--biscuit-accent);
+      font-style: italic;
+    }
+    .disclaimer-hero p {
+      font-size: 1.2rem;
+      color: #3d3a34;
+      max-width: 90%;
+      padding-top: 0.5rem;
+    }
+    .disclaimer-badge {
+      background: var(--biscuit-cream);
+      padding: 1.8rem 2rem;
+      border-radius: 40px 8px 40px 8px;
+      align-self: center;
+      text-align: center;
+    }
+    .disclaimer-badge .icon {
+      font-size: 2.8rem;
+      line-height: 1;
+    }
+    .disclaimer-badge .label {
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      margin-top: 0.3rem;
+    }
+
+    /* ----- main content (long-form, notebook style) ----- */
+    .disclaimer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 2.5rem;
+      margin-bottom: 4rem;
+    }
+    .disclaimer-policy {
+      background: white;
+      padding: 2.5rem 2.5rem;
+      border-radius: 60px 12px 60px 12px;
+      box-shadow: 0 12px 30px -16px rgba(0,0,0,0.06);
+      border: 1px solid rgba(201,168,124,0.15);
+    }
+    .disclaimer-policy h2 {
+      font-size: 2.2rem;
+      margin-bottom: 0.75rem;
+    }
+    .disclaimer-policy .subhead {
+      color: #5d564d;
+      font-size: 1rem;
+      margin-bottom: 2rem;
+      border-bottom: 1px solid #e5ddd2;
+      padding-bottom: 1rem;
+    }
+    .policy-block {
+      margin-top: 2rem;
+    }
+    .policy-block h3 {
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+      font-family: 'Instrument Serif', serif;
+    }
+    .policy-block p {
+      color: #3d3a34;
+      margin-bottom: 0.8rem;
+    }
+    .policy-block ul {
+      margin-left: 1.5rem;
+      color: #4d4841;
+      list-style-type: '📌 ';
+      padding-left: 1rem;
+    }
+    .policy-block li {
+      margin-bottom: 0.5rem;
+      padding-left: 0.3rem;
+    }
+    .policy-block .highlight {
+      background: var(--biscuit-cream);
+      padding: 0.5rem 1rem;
+      border-radius: 30px 8px 30px 8px;
+      display: inline-block;
+      font-weight: 500;
+    }
+
+    /* sidebar cards */
+    .disclaimer-sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+    .sidebar-card {
+      background: var(--biscuit-paper);
+      padding: 1.8rem 2rem;
+      border-radius: 40px 8px 40px 8px;
+      border-left: 6px solid var(--biscuit-gold);
+      box-shadow: 0 8px 20px -10px rgba(0,0,0,0.04);
+    }
+    .sidebar-card:nth-child(2) {
+      border-left-color: var(--biscuit-accent);
+      border-radius: 8px 40px 8px 40px;
+    }
+    .sidebar-card h3 {
+      font-size: 1.4rem;
+      margin-bottom: 0.5rem;
+    }
+    .sidebar-card p {
+      color: #4d4841;
+      font-size: 0.95rem;
+    }
+    .sidebar-card .meta {
+      font-size: 0.8rem;
+      color: #8a8278;
+      margin-top: 0.5rem;
+    }
+
+    /* ----- FAQ / extra (disclaimer specific) ----- */
+    .disclaimer-faq {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.5rem;
+      margin-bottom: 4rem;
+    }
+    .faq-card {
+      background: white;
+      padding: 2rem 2rem;
+      border-radius: 20px 60px 20px 60px;
+      border-left: 6px solid var(--biscuit-warm);
+      box-shadow: 0 10px 20px -12px rgba(0,0,0,0.06);
+    }
+    .faq-card:nth-child(2) {
+      border-left-color: var(--biscuit-gold);
+      border-radius: 60px 20px 60px 20px;
+      background: var(--biscuit-paper);
+    }
+    .faq-card h3 {
+      font-size: 1.6rem;
+      margin-bottom: 1rem;
+    }
+    .faq-card .faq-item {
+      margin-top: 1rem;
+      border-top: 1px solid #e5ddd2;
+      padding-top: 1rem;
+    }
+    .faq-card .faq-item strong {
+      color: var(--biscuit-dark);
+    }
+
+    /* ----- footer (exactly as original) ----- */
+    .manor-footer {
+      margin-top: 4rem;
+      padding: 3rem 0 2rem;
+      border-top: 4px solid var(--biscuit-warm);
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 2rem;
+      background: transparent;
+    }
+    .manor-footer .brand { font-size: 1.8rem; font-family: 'Instrument Serif', serif; }
+    .manor-footer .links a {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-size: 0.9rem;
+      color: #4d4841;
+      border-bottom: 1px dotted transparent;
+      transition: 0.2s;
+    }
+    .manor-footer .links a:hover { border-bottom-color: var(--biscuit-gold); }
+    .copyright {
+      grid-column: 1 / -1;
+      text-align: center;
+      font-size: 0.8rem;
+      color: #9a9186;
+      margin-top: 1.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid #e0d6ca;
+    }
+
+    /* responsive (same as original) */
+    @media (max-width: 900px) {
+      .disclaimer-hero { grid-template-columns: 1fr; }
+      .disclaimer-grid { grid-template-columns: 1fr; }
+      .disclaimer-faq { grid-template-columns: 1fr; }
+      .manor-footer { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 600px) {
+      .nav-links { gap: 1.2rem; flex-wrap: wrap; justify-content: center; }
+      .disclaimer-hero h1 { font-size: 2.8rem; }
+      .manor-footer { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- navigation: identical to original (including active / disclaimer) -->
+  <header class="nav-wrap">
+    <div class="logo">
+      <span>J</span>ubilee <i>Biscuit</i> <span>M</span>anor
+    </div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="terms.html">Terms Of Privacy</a></li>
+      <li><a href="privacy.html">Privacy Policy</a></li>
+      <li><a href="cookies.html">Cookies Policy</a></li>
+      <li><a href="categories.html">CATEGORIES</a></li>
+      <li><a href="disclamier.html" style="font-weight: 600; color: var(--biscuit-accent);">DISCLAMIER</a></li>
+    </ul>
+  </header>
+
+  <!-- section 1: disclaimer hero (storytelling + authority) -->
+  <section class="disclaimer-hero">
+    <div>
+      <h1>Our <span class="gold">Disclaimer</span></h1>
+      <p>We believe in honesty, clarity, and a dash of warmth. This page outlines the boundaries of our content, liability, and the spirit in which we share information at the Manor.</p>
+    </div>
+    <div class="disclaimer-badge">
+      <div class="icon">⚖️</div>
+      <div class="label">editorial · informational · opinion</div>
+      <div style="font-size: 0.8rem; color: #6b6359; margin-top: 0.3rem;">last updated: 2026</div>
+    </div>
+  </section>
+
+  <!-- section 2: disclaimer content + sidebar -->
+  <div class="disclaimer-grid">
+    <!-- policy content -->
+    <div class="disclaimer-policy">
+      <h2>What this disclaimer covers</h2>
+      <div class="subhead">We are storytellers, not advisors. Read with an open mind.</div>
+      
+      <div class="policy-block">
+        <h3>1. Content purpose</h3>
+        <p>All content on Jubilee Biscuit Manor is for informational and entertainment purposes only. We share opinions, historical anecdotes, and personal reflections — not professional advice.</p>
+        <ul>
+          <li>No content should be construed as legal, financial, or medical advice</li>
+          <li>We do not endorse specific products or services unless clearly stated</li>
+          <li>Our articles reflect the views of the authors, not a collective</li>
+        </ul>
+      </div>
+
+      <div class="policy-block">
+        <h3>2. Accuracy & completeness</h3>
+        <p>We strive for accuracy but cannot guarantee that all information is current, complete, or error‑free. The biscuit world is full of crumbs — we do our best to sweep them up.</p>
+        <ul>
+          <li>Historical data may be interpreted differently</li>
+          <li>We update posts when new information emerges</li>
+          <li>Readers are encouraged to verify critical facts independently</li>
+        </ul>
+        <p><span class="highlight">📝 always double‑check</span> before making decisions based on our content.</p>
+      </div>
+
+      <div class="policy-block">
+        <h3>3. External links</h3>
+        <p>We sometimes link to external sources for reference or further reading. We are not responsible for the content, privacy practices, or accuracy of those sites.</p>
+        <ul>
+          <li>Links are provided as a courtesy, not an endorsement</li>
+          <li>We do not control or monitor third‑party content</li>
+          <li>You visit external sites at your own discretion</li>
+        </ul>
+      </div>
+
+      <div class="policy-block">
+        <h3>4. Liability</h3>
+        <p>To the fullest extent permitted by law, Jubilee Biscuit Manor and its contributors are not liable for any loss, injury, or damage arising from the use of our content.</p>
+        <p style="margin-top: 0.5rem; background: var(--biscuit-cream); padding: 0.5rem 1rem; border-radius: 30px 8px 30px 8px; display: inline-block;">🛡️ read responsibly</p>
+      </div>
+    </div>
+
+    <!-- sidebar cards -->
+    <div class="disclaimer-sidebar">
+      <div class="sidebar-card">
+        <h3>📘 Editorial integrity</h3>
+        <p>We are independent and reader‑funded. No advertiser or sponsor influences our opinions. Every article is crafted with care and a commitment to honesty.</p>
+        <div class="meta">🔎 transparent since 2014</div>
+      </div>
+      <div class="sidebar-card">
+        <h3>📋 Fair use & copyright</h3>
+        <p>All original text is our own. We respect intellectual property and attribute sources where possible. If you believe we have misused your work, please contact us.</p>
+        <div class="meta">✍️ content protected</div>
+      </div>
+      <div class="sidebar-card" style="border-left-color: #d9c5b0; border-radius: 40px 8px 40px 8px;">
+        <h3>📬 Questions or concerns?</h3>
+        <p>We welcome your feedback. If anything on this page is unclear, please reach out via our <a href="contact.html" style="text-decoration: underline; color: var(--biscuit-accent);">contact page</a>.</p>
+        <div class="meta">✉️ we reply within 48h</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- section 3: FAQ / notebook (disclaimer specific) -->
+  <div class="disclaimer-faq">
+    <div class="faq-card">
+      <h3>📌 Common questions</h3>
+      <div class="faq-item"><strong>Q:</strong> Can I rely on your articles for research?<br> <strong>A:</strong> We provide a starting point, but always verify with primary sources.</div>
+      <div class="faq-item"><strong>Q:</strong> Do you accept sponsored posts?<br> <strong>A:</strong> No. We do not accept paid content or affiliate marketing.</div>
+      <div class="faq-item"><strong>Q:</strong> How do you handle corrections?<br> <strong>A:</strong> We update articles promptly and note the revision date at the bottom.</div>
+    </div>
+    <div class="faq-card">
+      <h3>📋 Our commitment</h3>
+      <p style="color: #4a453e;">We follow the principles of ethical blogging: transparency, accountability, and a genuine love for the craft. Our disclaimer is reviewed annually.</p>
+      <div class="faq-item"><strong>📍</strong> Last reviewed: January 2026</div>
+      <div class="faq-item"><strong>📄</strong> This disclaimer complements our <a href="privacy.html" style="text-decoration: underline; color: var(--biscuit-accent);">Privacy Policy</a> and <a href="terms.html" style="text-decoration: underline; color: var(--biscuit-accent);">Terms</a>.</div>
+    </div>
+  </div>
+
+  <!-- section 4: footer (exactly as original, with same links) -->
+  <footer class="manor-footer">
+    <div>
+      <div class="brand">Jubilee Biscuit Manor</div>
+      <p style="margin: 0.5rem 0 1rem; font-size: 0.9rem; color: #5d564d;">Authority blog since 2014. Handcrafted content, minimal imagery, maximum value.</p>
+      <div style="display: flex; gap: 1rem; font-size: 0.8rem;">
+        <a href="#">privacy</a> · <a href="#">terms</a> · <a href="#">cookies</a> · <a href="#">disclaimer</a>
+      </div>
+    </div>
+    <div class="links">
+      <strong>pages</strong>
+      <a href="#">home</a><a href="#">blog</a><a href="#">categories</a><a href="#">about</a>
+    </div>
+    <div class="links">
+      <strong>policies</strong>
+      <a href="#">editorial</a><a href="#">authors</a><a href="#">archive</a><a href="#">resources</a>
+    </div>
+    <div class="links">
+      <strong>support</strong>
+      <a href="#">faq</a><a href="#">sitemap</a><a href="#">contact</a><a href="#">subscribe</a>
+    </div>
+    <div class="copyright">
+      © 2026 Jubilee Biscuit Manor — all rights reserved. crafted with substance, not templates.
+    </div>
+  </footer>
+
+</div>
+<!-- container end -->
+</body>
+</html>

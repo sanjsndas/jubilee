@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About · Jubilee Biscuit Manor</title>
+  <!-- Google Fonts: minimal, premium, handcrafted vibe -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <style>
+    /* ----- reset & base (mirrored from main) ----- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      background: #faf7f2;
+      color: #1e1c18;
+      font-family: 'Inter', sans-serif;
+      font-weight: 400;
+      line-height: 1.6;
+      padding: 0 1.5rem;
+    }
+    img { max-width: 100%; display: block; }
+    a { text-decoration: none; color: inherit; }
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    /* ----- brand identity ----- */
+    :root {
+      --biscuit-gold: #c9a87c;
+      --biscuit-cream: #f0e7da;
+      --biscuit-dark: #2b2823;
+      --biscuit-warm: #d9c5b0;
+      --biscuit-accent: #b48b5a;
+      --biscuit-paper: #fcf9f5;
+    }
+
+    /* ----- typography ----- */
+    h1, h2, h3, h4, .serif {
+      font-family: 'Instrument Serif', serif;
+      font-weight: 400;
+      letter-spacing: -0.02em;
+    }
+    h1 { font-size: 3.8rem; line-height: 1.1; }
+    h2 { font-size: 2.8rem; line-height: 1.2; }
+    h3 { font-size: 1.8rem; line-height: 1.3; }
+    .inter { font-family: 'Inter', sans-serif; }
+
+    /* ----- logo (same as homepage) ----- */
+    .logo {
+      font-family: 'Instrument Serif', serif;
+      font-size: 2.2rem;
+      letter-spacing: -0.03em;
+      color: var(--biscuit-dark);
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+    .logo span {
+      background: var(--biscuit-gold);
+      color: white;
+      padding: 0.1rem 0.5rem 0.2rem;
+      border-radius: 40px 8px 40px 8px;
+      font-size: 1.6rem;
+      transform: rotate(-1deg);
+      display: inline-block;
+    }
+    .logo i {
+      font-style: normal;
+      background: var(--biscuit-cream);
+      padding: 0.1rem 0.6rem;
+      border-radius: 30px 4px 30px 4px;
+    }
+
+    /* ----- navigation (asymmetric, floating) ----- */
+    .nav-wrap {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 2rem 0 1.5rem;
+      border-bottom: 2px dashed var(--biscuit-warm);
+      margin-bottom: 3rem;
+      flex-wrap: wrap;
+    }
+    .nav-links {
+      display: flex;
+      gap: 2.8rem;
+      font-weight: 500;
+      font-size: 1rem;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      background: var(--biscuit-paper);
+      padding: 0.5rem 2rem;
+      border-radius: 60px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.02);
+    }
+    .nav-links a {
+      position: relative;
+      color: var(--biscuit-dark);
+      transition: 0.2s;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0%;
+      height: 2px;
+      background: var(--biscuit-gold);
+      transition: 0.3s;
+    }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-links li { list-style: none; }
+
+    /* ----- about page unique blocks ----- */
+    .about-hero {
+      background: var(--biscuit-paper);
+      padding: 3.5rem 3rem;
+      border-radius: 80px 20px 80px 20px;
+      margin-bottom: 4rem;
+      box-shadow: 0 20px 40px -20px rgba(0,0,0,0.06);
+    }
+    .about-hero h1 {
+      font-size: 4.2rem;
+      line-height: 1.05;
+    }
+    .about-hero .gold {
+      color: var(--biscuit-accent);
+      font-style: italic;
+    }
+    .about-hero p {
+      font-size: 1.2rem;
+      color: #3d3a34;
+      max-width: 80%;
+      padding-top: 0.8rem;
+    }
+
+    /* timeline / story */
+    .timeline {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 2rem;
+      margin-bottom: 4rem;
+    }
+    .timeline-item {
+      background: white;
+      padding: 2rem 1.8rem;
+      border-radius: 30px 8px 30px 8px;
+      border-left: 6px solid var(--biscuit-gold);
+      box-shadow: 0 10px 20px -12px rgba(0,0,0,0.04);
+    }
+    .timeline-item .year {
+      font-family: 'Instrument Serif', serif;
+      font-size: 2.8rem;
+      color: var(--biscuit-accent);
+      line-height: 1;
+    }
+    .timeline-item h3 {
+      margin: 0.5rem 0 0.3rem;
+    }
+
+    /* team cards */
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      margin-bottom: 4rem;
+    }
+    .team-card {
+      background: var(--biscuit-cream);
+      padding: 2rem 1.8rem;
+      border-radius: 60px 8px 60px 8px;
+      transition: all 0.2s;
+      border: 1px solid rgba(201,168,124,0.2);
+    }
+    .team-card:nth-child(2) {
+      background: white;
+      border-radius: 12px 40px 12px 40px;
+      transform: translateY(-0.3rem);
+    }
+    .team-card .role {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--biscuit-accent);
+      border-bottom: 2px solid var(--biscuit-gold);
+      display: inline-block;
+      padding-bottom: 0.2rem;
+      margin-bottom: 0.6rem;
+    }
+
+    /* philosophy / long-form */
+    .philosophy {
+      background: #fcf9f3;
+      padding: 3rem 3rem;
+      border-radius: 100px 20px 100px 20px;
+      margin-bottom: 4rem;
+      box-shadow: inset 0 0 0 1px rgba(201,168,124,0.2);
+    }
+    .philosophy h2 {
+      font-size: 2.8rem;
+      margin-bottom: 1.5rem;
+    }
+    .philosophy p {
+      font-size: 1.1rem;
+      max-width: 85%;
+      color: #3d3a34;
+    }
+    .philosophy ul {
+      margin: 1.2rem 0 0 1.8rem;
+      list-style: square;
+      color: #3d3a34;
+    }
+
+    /* footer (same as homepage) */
+    .manor-footer {
+      margin-top: 4rem;
+      padding: 3rem 0 2rem;
+      border-top: 4px solid var(--biscuit-warm);
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 2rem;
+      background: transparent;
+    }
+    .manor-footer .brand { font-size: 1.8rem; font-family: 'Instrument Serif', serif; }
+    .manor-footer .links a {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-size: 0.9rem;
+      color: #4d4841;
+      border-bottom: 1px dotted transparent;
+      transition: 0.2s;
+    }
+    .manor-footer .links a:hover { border-bottom-color: var(--biscuit-gold); }
+    .copyright {
+      grid-column: 1 / -1;
+      text-align: center;
+      font-size: 0.8rem;
+      color: #9a9186;
+      margin-top: 1.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid #e0d6ca;
+    }
+
+    @media (max-width: 900px) {
+      .timeline { grid-template-columns: 1fr 1fr; }
+      .team-grid { grid-template-columns: 1fr 1fr; }
+      .manor-footer { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 600px) {
+      .timeline { grid-template-columns: 1fr; }
+      .team-grid { grid-template-columns: 1fr; }
+      .nav-links { gap: 1.2rem; flex-wrap: wrap; justify-content: center; }
+      .about-hero h1 { font-size: 2.8rem; }
+      .about-hero p { max-width: 100%; }
+      .philosophy p { max-width: 100%; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- navigation: identical to homepage -->
+  <header class="nav-wrap">
+    <div class="logo">
+      <span>J</span>ubilee <i>Biscuit</i> <span>M</span>anor
+    </div>
+    <div class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="terms.html">Terms Of Privacy</a></li>
+      <li><a href="privacy.html">Privacy Policy</a></li>
+      <li><a href="cookies.html">Cookies Policy</a></li>
+      <li><a href="categories.html">CATEGORIES</a></li>
+      <li><a href="disclamier.html">DISCLAMIER</a></li>
+    </div>
+  </header>
+
+  <!-- about hero: storytelling -->
+  <section class="about-hero">
+    <h1>Our story, <span class="gold">crumb</span> by crumb</h1>
+    <p>Jubilee Biscuit Manor is an authority blog dedicated to the art and science of baking. Founded in 2014, we publish long-form, text‑first content that honours tradition while embracing modern technique.</p>
+  </section>
+
+  <!-- timeline / milestones -->
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="year">2014</div>
+      <h3>Foundation</h3>
+      <p>Started as a small recipe journal in a converted pantry. First post: “The Perfect Shortbread”.</p>
+    </div>
+    <div class="timeline-item">
+      <div class="year">2017</div>
+      <h3>Expansion</h3>
+      <p>Moved to a dedicated test kitchen. Published our first 2,000‑word guide on sourdough fermentation.</p>
+    </div>
+    <div class="timeline-item">
+      <div class="year">2024</div>
+      <h3>Jubilee Manor</h3>
+      <p>Relocated to the historic Biscuit Manor. Now a full‑fledged editorial hub with a team of 5 bakers and writers.</p>
+    </div>
+  </div>
+
+  <!-- team cards -->
+  <h2 style="margin-bottom: 1.5rem;">🧑‍🍳 The editorial team</h2>
+  <div class="team-grid">
+    <div class="team-card">
+      <div class="role">editor in chief</div>
+      <h3>Margot Thorne</h3>
+      <p>Pastry chef turned writer. 15 years of experience in artisan bakeries across Europe.</p>
+    </div>
+    <div class="team-card">
+      <div class="role">food scientist</div>
+      <h3>Ellis Fontaine</h3>
+      <p>Specialist in flour chemistry and fermentation. Author of “The Gluten Spectrum”.</p>
+    </div>
+    <div class="team-card">
+      <div class="role">test kitchen</div>
+      <h3>Leo Park</h3>
+      <p>Recipe developer and photographer. Ensures every formula works before publication.</p>
+    </div>
+  </div>
+
+  <!-- philosophy / long-form editorial -->
+  <section class="philosophy">
+    <h2>⚜️ Our editorial philosophy</h2>
+    <p>We believe in content that nourishes. Every article is thoroughly researched, tested, and written with care. We avoid fluff and imagery for imagery’s sake — substance is our signature.</p>
+    <ul>
+      <li><strong>Depth over speed:</strong> Articles average 2,000 words, with data, tables, and expert insights.</li>
+      <li><strong>Heritage + science:</strong> We honour traditional techniques while explaining the why behind each method.</li>
+      <li><strong>Community:</strong> Our comment sections are a living library of baker wisdom.</li>
+    </ul>
+    <p style="margin-top: 1.2rem;">We are independent and reader‑supported. No sponsored content — only honest advice.</p>
+  </section>
+
+  <!-- footer: sitemap + resources (same as homepage) -->
+  <footer class="manor-footer">
+    <div>
+      <div class="brand">Jubilee Biscuit Manor</div>
+      <p style="margin: 0.5rem 0 1rem; font-size: 0.9rem; color: #5d564d;">Authority blog since 2014. Handcrafted content, minimal imagery, maximum value.</p>
+      <div style="display: flex; gap: 1rem; font-size: 0.8rem;">
+        <a href="#">privacy</a> · <a href="#">terms</a> · <a href="#">cookies</a> · <a href="#">disclaimer</a>
+      </div>
+    </div>
+    <div class="links">
+      <strong>pages</strong>
+      <a href="#">home</a><a href="#">blog</a><a href="#">categories</a><a href="#">about</a>
+    </div>
+    <div class="links">
+      <strong>policies</strong>
+      <a href="#">editorial</a><a href="#">authors</a><a href="#">archive</a><a href="#">resources</a>
+    </div>
+    <div class="links">
+      <strong>support</strong>
+      <a href="#">faq</a><a href="#">sitemap</a><a href="#">contact</a><a href="#">subscribe</a>
+    </div>
+    <div class="copyright">
+      © 2026 Jubilee Biscuit Manor — all rights reserved. crafted with substance, not templates.
+    </div>
+  </footer>
+
+</div>
+<!-- container end -->
+</body>
+</html>
